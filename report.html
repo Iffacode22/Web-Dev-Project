@@ -23,19 +23,19 @@
         <main class="content">
             <section class="card wide">
                 <h2>Report Form</h2>
-                <form action="report.php" method="post" enctype="multipart/form-data" data-validate novalidate>
+                <form data-demo="report" method="post" enctype="multipart/form-data" data-validate novalidate>
                     <label for="title">Title</label>
                     <input id="title" name="title" type="text" required >
                     <label for="description">Description</label>
                     <textarea id="description" name="description" rows="5" required></textarea>
                     <label for="media">Attach Img/Vid</label>
                     <input id="media" name="media" type="file" accept="image/*,video/*">
-                    <p class("error" role("alert"></p>
-                    <button class("btn" type("submit">Submit</button>
+                    <p class="error" role="alert"></p>
+                    <button class="btn" type="submit">Submit</button>
                 </form>
             </section>
         </main>
     </div>
-    <script src("js/main.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>

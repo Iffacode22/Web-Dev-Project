@@ -1,56 +1,88 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // ===== Hamburger menu (phone) =====
-  const btn = document.querySelector(".menu-btn");
-  const sb = document.querySelector(".sidebar");
-
-  if (btn && sb) {
-    btn.addEventListener("click", () => sb.classList.toggle("open"));
+  // Mobile sidebar toggle
+  const menuButton = document.querySelector(".menu-btn");
+  const sidebar = document.querySelector(".sidebar");
+  if (menuButton && sidebar) {
+    menuButton.addEventListener("click", () => {
+      sidebar.classList.toggle("open");
+    });
   }
 
-  // ===== Form validation =====
-  document.querySelectorAll("form[data-validate]").forEach((f) => {
-    f.addEventListener("submit", (e) => {
-      const err = f.querySelector(".error");
-      let msg = "";
+  // Highlight the current page in the navigation menu.
+  const currentPage = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll(".sidebar a[href]").forEach((link) => {
+    if (link.getAttribute("href") === currentPage) {
+      link.classList.add("active");
+      link.setAttribute("aria-current", "page");
+    }
+  });
 
-      // 1. Required fields
-      f.querySelectorAll("[required]").forEach((i) => {
-        if (!i.value.trim()) {
-          msg = "Please fill in all required fields.";
-        }
-      });
+  // Static GitHub Pages demo: validate forms and navigate to the next page.
+  // This does not create accounts, save records, send email, or upload files.
+  const destinations = {
+    login: "dashboard.html",
+    signup: "verify.html",
+    forgot: "reset-sent.html",
+    verify: "dashboard.html",
+    report: "my-reports.html",
+    profile: "profile.html",
+    "change-password": "profile.html",
+    financial: "financial-links.html"
+  };
 
-      // 2. Email format
-      const em = f.querySelector("input[type=email]");
-      if (!msg && em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em.value)) {
-        msg = "Enter a valid email address.";
+  document.querySelectorAll("form[data-validate]").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const error = form.querySelector(".error");
+      const showError = (message) => {
+        if (error) error.textContent = message;
+      };
+      showError("");
+
+      const requiredFields = [...form.querySelectorAll("[required]")];
+      if (requiredFields.some((field) => !field.value.trim())) {
+        showError("Please fill in all required fields.");
+        return;
       }
 
-      // 3. Password length
-      const pw = f.querySelector(
-        "input[name=password], input[name=new_password]"
-      );
-      if (!msg && pw && pw.value.length < 8) {
-        msg = "Password must be at least 8 characters.";
+      const email = form.querySelector('input[type="email"]');
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+        showError("Enter a valid email address.");
+        return;
       }
 
-      // 4. Confirm password match
-      const rp = f.querySelector("input[name=confirm_password]");
-      if (!msg && rp && pw && rp.value !== pw.value) {
-        msg = "Passwords do not match.";
+      const password = form.querySelector('input[name="password"], input[name="new_password"]');
+      if (password && password.value.length < 8) {
+        showError("Password must be at least 8 characters.");
+        return;
       }
 
-      // 5. 6-digit authentication code
-      const code = f.querySelector("input[name=code]");
-      if (!msg && code && !/^\d{6}$/.test(code.value)) {
-        msg = "Enter the 6-digit code.";
+      const confirmation = form.querySelector('input[name="confirm_password"]');
+      if (confirmation && password && confirmation.value !== password.value) {
+        showError("Passwords do not match.");
+        return;
       }
 
-      // Stop submit and show error if something is wrong
-      if (msg) {
-        e.preventDefault();
-        err.textContent = msg;
+      const code = form.querySelector('input[name="code"]');
+      if (code && !/^\d{6}$/.test(code.value.trim())) {
+        showError("Enter the 6-digit code.");
+        return;
       }
+
+      const destination = destinations[form.dataset.demo];
+      if (destination) {
+        window.location.href = destination;
+      } else {
+        showError("This demo form has no destination configured.");
+      }
+    });
+  });
+
+  // Demo delete button on the reports page.
+  document.querySelectorAll(".danger").forEach((button) => {
+    button.addEventListener("click", (event) => {
+      if (!window.confirm("Delete this sample report?")) event.preventDefault();
+      else button.closest("tr")?.remove();
     });
   });
 });

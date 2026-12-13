@@ -23,7 +23,7 @@
         <main class="content">
             <section class="card wide">
                 <h2>Financial Support Form</h2>
-                <form action="financial.php" method="post" enctype="multipart/form-data" data-validate novalidate>
+                <form data-demo="financial" method="post" enctype="multipart/form-data" data-validate novalidate>
                     <label for="fullname">Full Name</label>
                     <input id="fullname" name="fullname" type="text" required>
                     <label for="income">Household Income (RM)</label>
@@ -32,14 +32,12 @@
                     <textarea id="reason" name="reason" rows="4" required></textarea>
                     <label for="doc">Supporting Document</label>
                     <input id="doc" name="doc" type="file" accept="image/*,.pdf">
-                    <p class("error" role("alert"></p>
-                    <button class("btn" type("submit">Apply</button>
+                    <p class="error" role="alert"></p>
+                    <button class="btn" type="submit">Apply</button>
                 </form>
             </section>
         </main>
     </div>
-    <script src=
-    
-    "js/main.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
