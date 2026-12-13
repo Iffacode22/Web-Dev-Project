@@ -24,6 +24,7 @@
             <section class="card wide">
                 <h2>Report Form</h2>
                 <form data-demo="report" method="post" enctype="multipart/form-data" data-validate novalidate>
+                    <input type="hidden" id="report-id" name="id" value="">
                     <label for="title">Title</label>
                     <input id="title" name="title" type="text" required >
                     <label for="description">Description</label>
@@ -31,7 +32,7 @@
                     <label for="media">Attach Img/Vid</label>
                     <input id="media" name="media" type="file" accept="image/*,video/*">
                     <p class="error" role="alert"></p>
-                    <button class="btn" type="submit">Submit</button>
+                    <button class="btn" id="report-submit" type="submit">Submit</button>
                 </form>
             </section>
         </main>

@@ -23,6 +23,7 @@
         <main class="content">
             <section class="card wide">
                 <h2>My Reports</h2>
+                <p id="page-message" role="status"></p>
                 <a class="btn" href="report.html">+ New Report</a>
                 <table>
                     <thead>
@@ -33,14 +34,7 @@
                             <th>Actions</th>
                         </tr>
                     </thead>
-                    <tbody>
-                        <tr>
-                            <td>Sample report</td>
-                            <td>2026-12-01</td>
-                            <td>Pending</td>
-                            <td><a class="btn small" href="report.html">Edit</a> <button class="btn small danger" onclick="return confirm('Delete this report?')">Delete</button></td>
-                        </tr>
-                    </tbody>
+                    <tbody id="reports-body"><tr><td colspan="4">Loading reports...</td></tr></tbody>
                 </table>
             </section>
         </main>
